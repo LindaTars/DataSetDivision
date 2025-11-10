@@ -45,20 +45,26 @@ def main(file_path=None):
             val_set, test_set = train_test_split(temp_set, test_size=0.5, random_state=42, shuffle=True, stratify=strat)
             return train_set, val_set, test_set
 
-        train_set, val_set, test_set = train_val_test_split(df, stratify="protocol_type" if "protocol_type" in df.columns else None)
+        train_set, val_set, test_set = train_val_test_split(
+            df, stratify="protocol_type" if "protocol_type" in df.columns else None
+        )
 
         # --- Crear carpeta para guardar gráficos ---
         graph_dir = "dataset_app/static/graphs"
         os.makedirs(graph_dir, exist_ok=True)
 
-        # --- Generar la gráfica como en el notebook ---
+        # --- Generar la gráfica de barras ---
         if "protocol_type" in df.columns:
             plt.figure(figsize=(8, 5))
-            df["protocol_type"].hist(color="#ff1744", edgecolor="black")
-            plt.title("Distribución de Protocol Types")
+            df["protocol_type"].value_counts().plot(
+                kind="bar",
+                color="#9c27b0",  # morado
+                edgecolor="black"
+            )
+            plt.title("Distribución de Protocol Types", fontsize=14, fontweight="bold")
             plt.xlabel("Tipo de Protocolo")
             plt.ylabel("Frecuencia")
-            plt.grid(False)
+            plt.grid(axis="y", linestyle="--", alpha=0.7)
 
             graph_path = os.path.join(graph_dir, "protocol_hist.png")
             plt.tight_layout()

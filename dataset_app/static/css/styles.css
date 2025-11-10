@@ -1,7 +1,7 @@
 body {
-    background-color: #0a0a0a;
-    color: #fff;
-    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2b2a33 100%);
+    color: #f3ede4;
+    font-family: 'Poppins', sans-serif;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -9,58 +9,138 @@ body {
 }
 
 .container {
-    background: rgba(20, 20, 20, 0.9);
+    background: rgba(255, 255, 255, 0.05);
     padding: 40px;
-    border-radius: 20px;
-    box-shadow: 0 0 20px #ff003c;
+    border-radius: 24px;
+    box-shadow: 0 0 25px rgba(193, 171, 255, 0.2), inset 0 0 15px rgba(255, 255, 255, 0.05);
     text-align: center;
+    backdrop-filter: blur(10px);
 }
 
 h1 {
-    color: #ff003c;
-    text-shadow: 0 0 10px #ff003c;
+    color: #d8b4fe;
+    text-shadow: 0 0 15px rgba(216, 180, 254, 0.5);
+    font-family: 'Cinzel Decorative', cursive;
+    letter-spacing: 1px;
 }
 
 button {
-    background-color: #ff003c;
-    color: white;
+    background: linear-gradient(90deg, #a78bfa, #c084fc);
+    color: #1a1a1a;
     border: none;
-    padding: 10px 20px;
-    margin-top: 10px;
+    padding: 12px 24px;
+    margin-top: 15px;
     font-size: 16px;
-    border-radius: 8px;
+    border-radius: 10px;
     cursor: pointer;
-    box-shadow: 0 0 10px #ff003c;
-    transition: 0.3s;
+    box-shadow: 0 0 10px rgba(167, 139, 250, 0.4);
+    transition: all 0.3s ease;
 }
 
 button:hover {
-    background-color: #ff3366;
-    box-shadow: 0 0 20px #ff3366;
+    background: linear-gradient(90deg, #c084fc, #a78bfa);
+    box-shadow: 0 0 20px rgba(192, 132, 252, 0.6);
+    transform: translateY(-2px);
 }
 
 input[type="file"] {
-    margin: 10px 0;
-    color: white;
+    margin: 15px 0;
+    color: #e0d9f5;
 }
 
 .resultado {
-    margin-top: 20px;
+    margin-top: 25px;
     text-align: left;
-    background: #111;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 0 10px #ff003c;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: inset 0 0 10px rgba(193, 171, 255, 0.1);
 }
+
 .graph-container {
   text-align: center;
 }
 
 .graph-container img {
   width: 40%;
-  border: 2px solid #ff1744;
+  border: 2px solid rgba(193, 171, 255, 0.5);
   border-radius: 20px;
-  box-shadow: 0 0 10px #ff1744;
+  box-shadow: 0 0 15px rgba(193, 171, 255, 0.3);
   margin: auto;
   display: block;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
+
+.graph-container img:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 25px rgba(216, 180, 254, 0.5);
+}
+
+/* --- Distribución de resultados --- */
+.resultado {
+    margin-top: 25px;
+    text-align: left;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: inset 0 0 10px rgba(193, 171, 255, 0.1);
+}
+
+/* Contenedor flexible: texto a un lado, gráfica al otro */
+.resultado-flex {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+    margin-top: 15px;
+}
+
+/* Sección de texto */
+.resultado-info {
+    flex: 1;
+    max-height: 350px;
+    overflow-y: auto;
+    background: rgba(0, 0, 0, 0.25);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: inset 0 0 8px rgba(216, 180, 254, 0.2);
+    font-family: monospace;
+    color: #e0d9f5;
+}
+
+/* Sección de gráfica */
+.resultado-grafica {
+    flex: 1;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.resultado-grafica img {
+    width: 90%;
+    max-width: 400px;
+    border: 2px solid rgba(193, 171, 255, 0.4);
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(193, 171, 255, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.resultado-grafica img:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 25px rgba(216, 180, 254, 0.5);
+}
+
+/* --- Adaptación para pantallas pequeñas --- */
+@media (max-width: 768px) {
+    .resultado-flex {
+        flex-direction: column;
+    }
+
+    .resultado-grafica img {
+        width: 100%;
+        max-width: none;
+    }
+}
+

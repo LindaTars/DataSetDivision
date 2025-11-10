@@ -2,36 +2,106 @@
 <html lang="es">
 <head>
     {% load static %}
-
-    <meta charset="UTF-8">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Procesar Dataset</title>
+
+    <!-- Tipografías cozy sugeridas -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- Tu CSS principal -->
     <link rel="stylesheet" href="{% static 'css/styles.css' %}">
 </head>
 <body>
-    
-    <div class="container">
-        <h1>Subir y Procesar Dataset</h1>
+    <main class="container" role="main" aria-labelledby="page-title">
+        <header>
+            <h1 id="page-title">Subir y procesar dataset</h1>
+            <p class="subtitle">Selecciona un archivo<strong>.arff</strong>✨</p>
+        </header>
 
-       
+        <section aria-label="Cargar dataset">
+            <form id="upload-form" method="post" enctype="multipart/form-data" novalidate>
+                {% csrf_token %}
+                <label for="dataset-file" class="visually-hidden">Archivo dataset (.arff)</label>
+                <input id="dataset-file" type="file" name="dataset" accept=".arff" required aria-required="true">
 
-        <form method="post" enctype="multipart/form-data">
-            {% csrf_token %}
-            <input type="file" name="dataset" accept=".arff" required>
-            <button type="submit">Procesar</button>
-        </form>
+                <div class="file-info" aria-live="polite" id="file-info">Ningún archivo seleccionado</div>
+
+                <button id="submit-btn" type="submit" aria-live="polite">
+                    <span class="btn-text">Procesar</span>
+                    <span id="spinner" class="spinner" aria-hidden="true" hidden></span>
+                </button>
+            </form>
+        </section>
 
         {% if resultado %}
-            <div class="resultado">
-                <h2>Resultado:</h2>
+        <section class="resultado" aria-label="Resultado del procesamiento">
+            <h2>Resultado</h2>
+
+            <div class="resultado-pre">
                 <pre>{{ resultado|safe }}</pre>
-            {% if resultado.grafica %}
-                </div class="graph-container">
-                    <img src="{% static resultado.grafica %}" alt="Gráfica de protocolo" >
-                        
-                </div> 
-            {% endif %}
             </div>
+
+            {% if resultado.grafica %}
+            <div class="graph-container" aria-label="Gráfica de protocolo">
+                <img src="{% static resultado.grafica %}" alt="Gráfica generada a partir del dataset">
+            </div>
+            {% endif %}
+        </section>
         {% endif %}
-    </div>
+
+        <footer class="small-note" aria-hidden="false">
+            <p>Consejo: si el archivo es muy grande, el procesamiento puede tardar un poco — verás el indicador de carga.</p>
+        </footer>
+    </main>
+
+    <!-- Pequeño script para mejorar UX (mostrar nombre de archivo y spinner) -->
+    <script>
+    (function(){
+        const fileInput = document.getElementById('dataset-file');
+        const fileInfo = document.getElementById('file-info');
+        const form = document.getElementById('upload-form');
+        const submitBtn = document.getElementById('submit-btn');
+        const spinner = document.getElementById('spinner');
+
+        fileInput?.addEventListener('change', (e) => {
+            const f = e.target.files && e.target.files[0];
+            fileInfo.textContent = f ? `${f.name} — ${(f.size/1024).toFixed(1)} KB` : 'Ningún archivo seleccionado';
+        });
+
+        form?.addEventListener('submit', () => {
+            // muestra spinner y desactiva botón para evitar envíos múltiples
+            spinner.hidden = false;
+            spinner.classList.add('loading');
+            submitBtn.setAttribute('disabled', 'true');
+            submitBtn.querySelector('.btn-text').textContent = 'Procesando…';
+        });
+    })();
+    </script>
+
+    <!-- Estilos mínimos específicos (si quieres ponerlos inline). Si no, déjalos en styles.css -->
+    <style>
+    /* utilidades pequeñas: puedes moverlas a styles.css */
+    .visually-hidden { position: absolute !important; height: 1px; width: 1px; overflow: hidden; clip: rect(1px,1px,1px,1px); white-space: nowrap; }
+    .subtitle { margin-top: 6px; color: rgba(243,237,228,0.8); font-size: .95rem; }
+    .file-info { margin: 10px 0 6px; color: rgba(224,217,245,0.9); font-size: .92rem; }
+    .resultado-pre { max-height: 260px; overflow:auto; background: rgba(0,0,0,0.25); padding: 12px; border-radius: 10px; margin-top: 12px; }
+    .small-note { margin-top: 18px; color: rgba(243,237,228,0.7); font-size: .85rem; }
+
+    /* spinner simple (usa la paleta mística) */
+    .spinner {
+        display: inline-block;
+        width: 16px;
+        height: 16px;
+        margin-left: 8px;
+        border-radius: 50%;
+        border: 2px solid rgba(167,139,250,0.4);
+        border-top-color: rgba(216,180,254,0.9);
+        animation: spin 1s linear infinite;
+        vertical-align: middle;
+    }
+    .spinner[hidden] { display: none; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
 </body>
 </html>
